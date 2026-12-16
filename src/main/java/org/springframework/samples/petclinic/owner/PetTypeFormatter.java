@@ -50,9 +50,10 @@ public class PetTypeFormatter implements Formatter<PetType> {
 
 	@Override
 	public PetType parse(String text, Locale locale) throws ParseException {
+		String name = text != null ? text.strip() : null;
 		Collection<PetType> findPetTypes = this.types.findPetTypes();
 		for (PetType type : findPetTypes) {
-			if (Objects.equals(type.getName(), text)) {
+			if (Objects.equals(type.getName(), name)) {
 				return type;
 			}
 		}
